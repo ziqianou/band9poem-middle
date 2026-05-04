@@ -12,7 +12,7 @@
         </div>
       </div>
       <div class="annotation-btn action-btn" onclick="goToAnnotation" if="{{annotation}}">
-        <text class="annotation-text">查看注释</text>
+        <text class="annotation-text">查看注释与翻译</text>
       </div>
       <div style="height: 100px"></div>
     </scroll>
@@ -32,7 +32,8 @@ export default {
     text: "古诗",
     people: "",
     content: "",
-    annotation: ""
+    annotation: "",
+    translation: ""
   },
   private: {
     time: "00:00",
@@ -51,7 +52,8 @@ export default {
       uri: "/pages/annotation",
       params: {
         text: this.text,
-        annotation: this.annotation
+        annotation: this.annotation,
+        translation: this.translation
       }
     })
   },

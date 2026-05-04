@@ -13,7 +13,7 @@
     <image class="cover" src="/common/icon/cover.png"></image>
     <text class="time">{{ time }}</text>
     <div class="header-pill center">
-      <text class="header-pill-text">{{ text }} - 注释</text>
+      <text class="header-pill-text">{{ text }} - 注释与翻译</text>
     </div>
   </div>
 </template>
@@ -25,14 +25,19 @@ import {startPageClock, stopPageClock} from "../../common/utils/page-clock"
 export default {
   protected: {
     text: "古诗",
-    annotation: ""
+    annotation: "",
+    translation: ""
   },
   private: {
     time: "00:00",
     lines: []
   },
   onInit() {
-    this.lines = this.annotation ? this.annotation.split(/\\n|\n/g) : ["暂无注释"]
+    const blocks = []
+    if (this.annotation) blocks.push(this.annotation)
+    if (this.translation) blocks.push(this.translation)
+    const text = blocks.join("\n\n")
+    this.lines = text ? text.split(/\\n|\n/g) : ["暂无注释与翻译"]
     startPageClock(this)
   },
   onDestroy() {
