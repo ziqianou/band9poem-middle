@@ -1,0 +1,58 @@
+<template>
+  <div class="page" @swipe="toPreviousPage">
+    <scroll class="column page-scroll" style="align-items: center" scroll-y="true" bounces="true">
+      <div style="height: 100px"></div>
+      <div class="panel-card footer column center">
+        <text class="panel-title">注释与赏析</text>
+        <div class="column center" for="{{lines}}">
+          <text class="annotation-content panel-text">{{ $item }}</text>
+        </div>
+      </div>
+      <div style="height: 100px"></div>
+    </scroll>
+    <image class="cover" src="/common/icon/cover.png"></image>
+    <text class="time">{{ time }}</text>
+    <div class="header-pill center">
+      <text class="header-pill-text">{{ text }} - 注释</text>
+    </div>
+  </div>
+</template>
+
+<script>
+import router from "@system.router"
+import {startPageClock, stopPageClock} from "../../common/utils/page-clock"
+
+export default {
+  protected: {
+    text: "古诗",
+    annotation: ""
+  },
+  private: {
+    time: "00:00",
+    lines: []
+  },
+  onInit() {
+    this.lines = this.annotation ? this.annotation.split(/\\n|\n/g) : ["暂无注释"]
+    startPageClock(this)
+  },
+  onDestroy() {
+    stopPageClock(this)
+  },
+  toPreviousPage(eve) {
+    if (eve.direction === "right") router.back()
+  },
+  back() {
+    router.back()
+  }
+}
+</script>
+
+<style>
+@import "../../common/style/common.css";
+
+.annotation-content {
+  font-size: 30px;
+  color: #fff;
+  line-height: 48px;
+}
+</style>
