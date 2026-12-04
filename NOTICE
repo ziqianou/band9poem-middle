@@ -1,0 +1,19 @@
+Band 9 Poems / 初中古诗词
+Copyright (c) Dreamqiu, JIFENG, ziqianou and contributors.
+
+This repository is a fork of jfgege/vela-poem-middle, which is in turn based on
+Dreamqiucn/poem. Neither upstream repository declares a license. No license is
+granted for the upstream code, the poem texts, the annotations or the
+translations in this repository. The absence of a license means that all rights
+are reserved by the respective copyright holders.
+
+The changes made in this fork are provided for reference only. Do not
+redistribute, publish modified builds, or use the content commercially without
+permission from the copyright holders.
+
+Upstream sources:
+- https://github.com/Dreamqiucn/poem
+- https://github.com/jfgege/vela-poem-middle
+
+If you are a copyright holder and believe this repository should be handled
+differently, please open an issue or contact Samuelziqianou@gmail.com.
